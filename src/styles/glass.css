@@ -1,0 +1,200 @@
+:root {
+  --accent-cyan: #89caff;
+  --accent-purple: #c7a2ff;
+  --bg-main: #08091a;
+  --text-secondary: #b3bcdb;
+  --text-muted: #929fc9;
+  --border-subtle: #a6bdff20;
+}
+.app-shell {
+  background:
+    radial-gradient(ellipse at 22% 7%, #12286088, transparent 50%),
+    radial-gradient(ellipse at 88% 28%, #521d9e54, transparent 52%), #08091a;
+}
+.sidebar {
+  background: linear-gradient(160deg, #131937e8, #0a0d20f5);
+  border-right: 1px solid #b4c6ff24;
+}
+.top-header {
+  background: #10142dc9;
+  border-bottom: 1px solid #a0b8ff24;
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .top-header,
+  .popover-panel,
+  .modal-panel {
+    backdrop-filter: blur(14px) saturate(145%);
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+  }
+}
+.brand-mark,
+.profile-avatar {
+  background: linear-gradient(140deg, #3477ff66, #944aff77);
+  box-shadow:
+    inset 0 1px 2px #ffffff66,
+    0 0 18px #664bff46;
+}
+.search-box,
+.sidebar-storage-card,
+.icon-btn,
+.btn-secondary {
+  background: linear-gradient(160deg, #ffffff0f, #7482ed0c), #121632ae;
+  border: 1px solid #aec3ff35;
+  box-shadow: inset 0 1px #ffffff0d;
+}
+.sidebar-storage-card strong {
+  font-size: 21px;
+  display: block;
+  margin-top: 8px;
+}
+.nav-item.is-active {
+  background: linear-gradient(115deg, #2467f965, #742adc52);
+  border-color: #8cafff67;
+  color: #fff;
+  box-shadow:
+    inset 3px 0 #74baff,
+    0 3px 22px #3b47ff25;
+}
+.nav-item.is-active svg {
+  color: #97d5ff;
+  filter: drop-shadow(0 0 5px #459fff);
+}
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:active {
+  background: linear-gradient(118deg, #2269ee, #7333df);
+  color: white;
+  box-shadow:
+    inset 0 1px #fff4,
+    0 3px 18px #5034ff55;
+  border: 1px solid #afbbff88;
+  cursor: pointer;
+}
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  box-shadow:
+    0 0 22px #5845ff99,
+    inset 0 1px #fff5;
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.vault {
+  background:
+    radial-gradient(ellipse 42% 96% at 82% 56%, #6628cc66, transparent 82%),
+    radial-gradient(ellipse at 25% -50%, #1777ff69, transparent 72%),
+    linear-gradient(118deg, #142550c9, #16173ddb 58%, #30185fba);
+  border-color: #a7c1ff54;
+  box-shadow:
+    inset 1px 1px #cce4ff33,
+    inset -1px -1px #af87ff29,
+    0 12px 30px #06041f55,
+    0 0 22px #483fff1c;
+}
+.vault:before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      122deg,
+      #ffffff0a 14%,
+      transparent 14.2% 51%,
+      #b1e3ff09 51.3%,
+      transparent 67%
+    ),
+    linear-gradient(18deg, transparent 73%, #c0deff09 73.5%, transparent);
+}
+.vault:after {
+  position: absolute;
+  content: "";
+  height: 1px;
+  top: 0;
+  inset-inline: 4%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #93d7ff 20%,
+    transparent 55%,
+    #c281ff,
+    transparent
+  );
+  pointer-events: none;
+}
+.usage-bar {
+  box-shadow: 0 0 14px #5353ff4a;
+  height: 6px;
+}
+.usage-bar i {
+  box-shadow: inset 0 1px #fffa;
+}
+.usage-key i {
+  box-shadow: 0 0 7px #879fff77;
+}
+.folder-card,
+.file-card,
+.recent-table,
+.list-table-wrap,
+.settings-card {
+  background:
+    linear-gradient(140deg, #99c7ff14, #a493fe0b 58%, #9262ff11), #0c1128b0;
+  border: 1px solid #bfcfff2b;
+  box-shadow:
+    inset 0 1px #ffffff0d,
+    0 5px 18px #01031828;
+}
+.folder-card,
+.file-card {
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.folder-card:hover,
+.file-card:hover,
+.folder-card:focus-visible,
+.file-card:focus-visible {
+  background: linear-gradient(120deg, #233767bb, #282058cc);
+  border-color: #96bcff8c;
+  box-shadow:
+    0 5px 22px #4532ec38,
+    inset 0 1px #ffffff26;
+}
+.folder-3d-shell:nth-child(4n + 3) {
+  --hue: 226;
+}
+.folder-3d-shell:nth-child(4n + 4) {
+  --hue: 286;
+}
+.folder-art {
+  box-shadow: 0 5px 16px hsl(var(--hue, 215) 95% 55% / 0.33);
+}
+.folder-art:after {
+  background: linear-gradient(
+    158deg,
+    hsl(var(--hue, 201) 95% 83% / 0.93),
+    hsl(var(--hue, 201) 95% 55% / 0.88)
+  );
+  border: 1px solid #e8edff73;
+}
+.recent-row:hover,
+.list-row:hover {
+  background: #778aff15;
+}
+@media (prefers-reduced-motion: reduce) {
+  .folder-art:after {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .top-header,
+  .modal-panel,
+  .popover-panel {
+    background: #151831;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

@@ -1,0 +1,105 @@
+:root {
+  --bg-main: #0b0e16;
+  --bg-sidebar: rgba(12, 14, 22, 0.72);
+  --bg-card: rgba(16, 20, 31, 0.68);
+  --bg-elevated: rgba(22, 27, 41, 0.78);
+  --bg-popover: rgba(20, 25, 38, 0.9);
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-active: rgba(255, 255, 255, 0.09);
+
+  --accent-cyan: #67dfff;
+  --accent-purple: #a855f7;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.14);
+  --accent-purple-soft: rgba(168, 85, 247, 0.16);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #a5aec5;
+  --text-muted: #8c97b2;
+
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --rim-silver: rgba(255, 255, 255, 0.24);
+  --extrude-dark: rgba(4, 5, 10, 0.92);
+
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --shadow-3d-rest: inset 0 1px #ffffff08, 0 4px 12px #0002;
+  --shadow-3d-lift: inset 0 1px #ffffff16, 0 7px 16px #0003;
+  --shadow-popover: 0 14px 40px #0008;
+  --blur-card: none;
+  --blur-panel: none;
+  --blur-popover: blur(12px);
+
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI",
+    Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

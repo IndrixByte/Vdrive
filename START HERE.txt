@@ -1,0 +1,33 @@
+Vdrive  •  Mac test build
+
+Unzip first. Keep all files in the same folder. Use Python 3.12 or 3.13 for Mac.
+The launchers are source scripts, not signed Mac applications.
+
+1   Open Vdrive.command
+    Launch the personal desktop vault. First use installs Python packages into
+    ~/Library/Application Support/Vdrive/desktop-v1. Allow it to finish.
+    Use your own API ID and API hash from my.telegram.org → API development tools.
+    Enter your Telegram phone number, login code and two-step password if enabled.
+    Use a separate strong vault passphrase. Keep it somewhere safe.
+    Upload a disposable test file, sign out, sign in, then verify a downloaded copy.
+    Keep the original. Do not edit or delete the VdriveVaultV1 message or file captions.
+    No recovery is provided if you lose your vault passphrase or the marker.
+
+2   Start Bot.command
+    Optional and independent. In Telegram, use the verified @BotFather and /newbot.
+    Paste the bot token into the hidden prompt on your Mac. Press Return at the
+    ID prompt on first use. Send /id to your new bot in a private Telegram chat.
+    Press Control+C in the bot window. Reopen it, enter your token and then the
+    numeric ID you received. Send /start to the bot. Keep the process running.
+    Never give the bot your API hash, phone code, Telegram password or vault passphrase.
+    Ordinary bot messages and files do NOT have Vdrive vault encryption.
+
+3   Vdrive-Glass.html
+    Offline design demo with sample files. Open in a browser without installing
+    anything. It is separate from the real desktop vault and will reset on reload.
+
+If Finder blocks a launcher, inspect its plain text before running it. From a
+Terminal opened inside this extracted folder, you can run the reviewed script with
+bash "Open Vdrive.command" or bash "Start Bot.command".
+
+Read README.md for limits, security notes and developer instructions.

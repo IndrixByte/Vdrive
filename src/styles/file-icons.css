@@ -1,0 +1,100 @@
+.file-icon-badge {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 3px 0 rgba(4, 5, 10, 0.85),
+    0 8px 16px -6px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.file-icon-sz-sm {
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+}
+
+.file-icon-sz-md {
+  width: 38px;
+  height: 38px;
+}
+
+.file-icon-sz-lg {
+  width: 46px;
+  height: 46px;
+}
+
+.file-icon-folder {
+  background: linear-gradient(
+    145deg,
+    rgba(34, 211, 238, 0.24),
+    rgba(14, 116, 144, 0.22)
+  );
+  color: var(--accent-cyan);
+}
+
+.file-icon-document {
+  background: linear-gradient(
+    145deg,
+    rgba(56, 189, 248, 0.22),
+    rgba(3, 105, 161, 0.22)
+  );
+  color: #38bdf8;
+}
+
+.file-icon-image {
+  background: linear-gradient(
+    145deg,
+    rgba(168, 85, 247, 0.24),
+    rgba(107, 33, 168, 0.24)
+  );
+  color: var(--accent-purple);
+}
+
+.file-icon-video {
+  background: linear-gradient(
+    145deg,
+    rgba(244, 63, 94, 0.22),
+    rgba(159, 18, 57, 0.22)
+  );
+  color: #fb7185;
+}
+
+.file-icon-audio {
+  background: linear-gradient(
+    145deg,
+    rgba(52, 211, 153, 0.22),
+    rgba(6, 95, 70, 0.22)
+  );
+  color: #34d399;
+}
+
+.file-icon-archive {
+  background: linear-gradient(
+    145deg,
+    rgba(245, 158, 11, 0.22),
+    rgba(146, 64, 14, 0.22)
+  );
+  color: #fbbf24;
+}
+
+.file-icon-code {
+  background: linear-gradient(
+    145deg,
+    rgba(34, 211, 238, 0.18),
+    rgba(15, 23, 42, 0.5)
+  );
+  color: #67e8f9;
+}
+
+.file-icon-other {
+  background: linear-gradient(
+    145deg,
+    rgba(148, 163, 184, 0.2),
+    rgba(30, 41, 59, 0.5)
+  );
+  color: #cbd5e1;
+}
+
