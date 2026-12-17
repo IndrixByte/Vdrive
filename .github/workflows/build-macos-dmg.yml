@@ -1,0 +1,53 @@
+name: Build Mac disk image
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to package, for example Vdrive-1.6.1"
+        required: true
+        default: "Vdrive-1.6.1"
+  push:
+    tags:
+      - "Vdrive-*"
+
+permissions:
+  contents: write
+
+jobs:
+  dmg:
+    runs-on: macos-14
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref_name }}
+
+      - name: Find and extract the Mac app archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$(find releases -maxdepth 1 -type f -name 'Vdrive-for-Mac.zip' -print -quit)"
+          test -n "$archive"
+          rm -rf package
+          mkdir package
+          ditto -x -k "$archive" package
+          app="$(find package -type d -name 'Vdrive.app' -print -quit)"
+          test -n "$app"
+          ditto "$app" "package/Vdrive.app"
+
+      - name: Create Vdrive-for-Mac.dmg
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f Vdrive-for-Mac.dmg
+          hdiutil create -volname "Vdrive for Mac" -srcfolder package -ov -format UDZO Vdrive-for-Mac.dmg
+          shasum -a 256 Vdrive-for-Mac.dmg | tee Vdrive-for-Mac.dmg.sha256
+
+      - name: Publish the DMG to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Vdrive 1.6.1" --generate-notes
+          gh release upload "$TAG" Vdrive-for-Mac.dmg Vdrive-for-Mac.dmg.sha256 --clobber
