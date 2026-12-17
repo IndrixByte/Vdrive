@@ -1,7 +1,9 @@
-Vdrive  •  Mac test build
+Vdrive  •  Mac release and source build
 
-Unzip first. Keep all files in the same folder. Use Python 3.12 or 3.13 for Mac.
-The launchers are source scripts, not signed Mac applications.
+For the packaged Mac ZIP, unzip first and keep all files in the same folder.
+The packaged Vdrive.app includes its own Python runtime and does not require
+Python to be installed. The source launchers in this repository require Python
+3.12 or 3.13. The launchers are source scripts, not signed Mac applications.
 
 1   Open Vdrive.command
     Launch the personal desktop vault. First use installs Python packages into

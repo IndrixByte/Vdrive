@@ -6,12 +6,13 @@ before storing encrypted copies in Telegram Saved Messages.
 This project is security-sensitive software. Treat the current release as a
 public beta until you have reviewed the code and tested it with expendable data.
 
-Start with **START HERE.txt**. The Mac launchers expect Python 3.10 or later,
-preferably 3.12 or 3.13. The desktop uses the bundled React UI in a native
-pywebview window. This adds a Python runtime to the project. The existing Tauri
-source remains available for the browser-style demo. Running Tauri by itself
-does not start the Telegram bridge. There is no installer, signing or
-notarization in the open build.
+Start with **START HERE.txt**. The packaged **Vdrive-for-Mac.zip** includes its
+own Python runtimes and does not require Python to be installed. The source
+checkout launchers (`Open Vdrive.command` and `Start Bot.command`) require
+Python 3.10 or later, preferably 3.12 or 3.13. The desktop uses the bundled
+React UI in a native pywebview window. The existing Tauri source remains
+available for the browser-style demo; running Tauri by itself does not start
+the Telegram bridge. There is no signing or notarization in this open build.
 
 ## Privacy summary
 
@@ -36,7 +37,7 @@ does not guarantee memory erasure. No session file or passphrase is saved by the
 
 Click New folder or press Shift–Command–N. Open a folder to add subfolders.
 Use the path above the file list or the sidebar to navigate. The folder menu
-lets you rename, move or remove an empty folder. Drag an existing file or
+lets you rename, move or send a folder to Trash. Drag an existing file or
 folder onto its destination, or select a file and choose Move. Search covers
 the entire vault and shows the location of each result.
 
