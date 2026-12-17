@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Vdrive encrypted private vault</title>
+  <desc id="desc">A blue and violet glass vault with encryption, any file, and private vault feature labels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071638"/><stop offset=".55" stop-color="#101957"/><stop offset="1" stop-color="#24104e"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#32f2ff"/><stop offset="1" stop-color="#2674ff"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f6bff"/><stop offset="1" stop-color="#ed54ff"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9eaff" stop-opacity=".35"/><stop offset="1" stop-color="#7547ff" stop-opacity=".25"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="15" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="14"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1280" height="720" rx="34" fill="url(#bg)"/>
+  <ellipse cx="640" cy="430" rx="470" ry="190" fill="#3827b8" opacity=".3" filter="url(#glow)"/>
+  <path d="M150 355c120-180 290-180 410-30 120 150 290 150 570-30" fill="none" stroke="url(#cyan)" stroke-width="20" opacity=".65" filter="url(#glow)"/>
+  <path d="M150 355c120 180 290 180 410 30 120-150 290-150 570 30" fill="none" stroke="url(#violet)" stroke-width="20" opacity=".65" filter="url(#glow)"/>
+  <g filter="url(#shadow)">
+    <path d="M405 350c0-96 72-170 160-170s160 74 160 170" fill="none" stroke="url(#cyan)" stroke-width="30" stroke-linecap="round"/>
+    <rect x="370" y="315" width="540" height="245" rx="58" fill="url(#glass)" stroke="#9beaff" stroke-width="4"/>
+    <rect x="395" y="340" width="490" height="195" rx="42" fill="#0a1948" fill-opacity=".65" stroke="#8d77ff" stroke-width="3"/>
+    <circle cx="640" cy="435" r="67" fill="#111d58" stroke="url(#cyan)" stroke-width="8"/>
+    <rect x="610" y="428" width="60" height="61" rx="12" fill="#f4fbff"/>
+    <path d="M620 428v-19a20 20 0 0 1 40 0v19" fill="none" stroke="#f4fbff" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="640" cy="455" r="7" fill="#17245e"/><path d="M640 461v15" stroke="#17245e" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="640" y="105" text-anchor="middle" fill="#f5f7ff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="76">Vdrive</text>
+  <text x="640" y="150" text-anchor="middle" fill="#a9c8ff" font-family="Inter,Arial,sans-serif" font-size="22" letter-spacing="5">PRIVATE FILE VAULT</text>
+  <g font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">
+    <rect x="78" y="620" width="300" height="62" rx="20" fill="#173b72" stroke="#55ddff"/><text x="228" y="659" fill="#eaffff">🔒 Encrypted</text>
+    <rect x="490" y="620" width="300" height="62" rx="20" fill="#273572" stroke="#8f82ff"/><text x="640" y="659" fill="#f5f2ff">▱ Any file</text>
+    <rect x="902" y="620" width="300" height="62" rx="20" fill="#3b236d" stroke="#e86dff"/><text x="1052" y="659" fill="#fff0ff">◈ Private vault</text>
+  </g>
+</svg>
