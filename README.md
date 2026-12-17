@@ -1,6 +1,6 @@
 # Vdrive
 
-![Vdrive — encrypted private file vault](public/vdrive-thumbnail.svg)
+![Vdrive — encrypted storage](public/vdrive-thumbnail.png)
 
 Vdrive is a desktop client that encrypts file contents and file metadata locally
 before storing encrypted copies in Telegram Saved Messages.
