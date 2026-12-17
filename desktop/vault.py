@@ -7,11 +7,12 @@ import re
 import tempfile
 from pathlib import Path
 from telethon import TelegramClient, errors
-from telethon.sessions import MemorySession
+from telethon.sessions import MemorySession, StringSession
 from cryptography.exceptions import InvalidTag
 import cipher
 import layout
 import imports
+import session_store
 from layout import Layout, Notice
 
 
@@ -76,24 +77,39 @@ class Vault:
 
     def reset(self):
         self.key = self.marker = self.phone = self.code_hash = None
-        self.phase = "login"
+        self.phase = "resume" if session_store.exists() else "login"
         self.clear_files()
         self.limit = 2_000_000_000
 
-    async def close(self):
-        signed_in = self.phase in ("check", "create", "unlock", "ready")
+    async def close(self, logout=False):
         client, self.client = self.client, None
         if self.deletion_task and not self.deletion_task.done():
             self.deletion_task.cancel()
         self.deletion_task = None
-        self.reset()
         if client:
             try:
-                if signed_in and not await asyncio.wait_for(client.log_out(), 10):
-                    raise Notice("Local session closed. Check Telegram Settings → Devices to revoke any remaining session.")
+                if logout:
+                    await asyncio.wait_for(client.log_out(), 10)
             finally:
                 if client.is_connected():
                     await client.disconnect()
+        if logout:
+            session_store.remove()
+        self.reset()
+
+    def save_session(self, password):
+        if not self.client or not self.marker or not hasattr(self.client, "session"):
+            return
+        session = self.client.session.save()
+        if not session:
+            return
+        session_store.save(password, {
+            "session": session,
+            "api_id": int(self.client.api_id),
+            "api_hash": self.client.api_hash,
+            "phone": self.phone or "",
+            "marker": self.marker,
+        })
 
     async def signed_in(self):
         me = await self.client.get_me()
@@ -555,8 +571,40 @@ class Vault:
         if op == "redo" and self.phase == "ready":
             return await self.history_action(False)
         if op == "logout":
-            await self.close()
+            await self.close(logout=True)
             return "Signed out."
+        if op == "resume" and self.phase == "resume":
+            password = args.get("passphrase", "")
+            if len(password) < 12:
+                raise Notice("Use your Vdrive vault passphrase.")
+            try:
+                saved = await asyncio.to_thread(session_store.load, password)
+                self.client = TelegramClient(StringSession(saved["session"]), int(saved["api_id"]), saved["api_hash"],
+                                             receive_updates=False, flood_sleep_threshold=0,
+                                             connection_retries=2, request_retries=2, device_model="Vdrive Desktop")
+                await self.client.connect()
+                if not await self.client.is_user_authorized():
+                    session_store.remove()
+                    raise Notice("Telegram session expired. Sign in again.")
+                self.phone = saved.get("phone", "")
+                self.marker = saved["marker"]
+                self.key = await asyncio.to_thread(cipher.unlock, password, self.marker)
+                await self.signed_in()
+                if self.phase != "unlock":
+                    raise Notice("Saved vault state is incomplete. Sign in again.")
+                self.phase = "ready"
+                return await self.refresh()
+            except Notice:
+                if self.client:
+                    await self.client.disconnect()
+                    self.client = None
+                self.reset()
+                raise
+            except Exception:
+                if self.client:
+                    await self.client.disconnect()
+                    self.client = None
+                raise Notice("Vault passphrase or saved Telegram session is invalid.")
         if op == "connect" and self.phase == "login":
             phone = re.sub(r"[ ()-]", "", args.get("phone", "").strip())
             api_hash = args.get("hash", "").strip()
@@ -606,6 +654,7 @@ class Vault:
             else:
                 self.key = await asyncio.to_thread(cipher.unlock, password, self.marker)
             self.phase = "ready"
+            await asyncio.to_thread(self.save_session, password)
             return await self.refresh()
         elif op == "lock" and self.phase == "ready":
             self.clear_files()

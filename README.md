@@ -28,12 +28,15 @@ passphrase with a recipient unless you intend to grant access.
 
 The sign-in screen includes a country calling code picker and a guide to getting
 your API ID and API hash. Vdrive uses Telethon with an
-in-memory Telegram session. A login authorizes a Telegram client with account
-access. Review the code before entering credentials. The vault uses Saved Messages
-only. Sign out before closing. After a crash or failed logout, check Telegram's
-Devices list for sessions that need revoking. Lock clears the active vault key
-and file list from application state while keeping Telegram signed in. This
-does not guarantee memory erasure. No session file or passphrase is saved by the code.
+The first login authorizes a Telegram client with account access. After the
+vault is unlocked, Vdrive stores the Telethon session and API credentials in an
+encrypted local file protected by the Vdrive passphrase. Review the code before
+entering credentials. The vault uses Saved Messages only. Closing the app keeps
+the encrypted session so the next launch asks only for the vault passphrase.
+Use Sign out when you want to revoke the local session; after a crash or failed
+logout, check Telegram's Devices list for sessions that need revoking. Lock
+clears the active vault key and file list from application state while keeping
+Telegram signed in. This does not guarantee memory erasure.
 
 ### Folders and uploads
 

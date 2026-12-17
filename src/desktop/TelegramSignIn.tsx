@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Eye, EyeOff, ExternalLink, ShieldCheck
 import { localCountry, normalizePhone, PhoneField } from "./PhoneField";
 
 const screens = {
+  resume: ["Unlock Vdrive", "Your encrypted Telegram session is saved locally. Enter your Vdrive vault passphrase to continue.", "Unlock vault", "resume"],
   login: ["Connect Telegram", "Enter your API credentials and Telegram phone number.", "Send code", "connect"],
   code: ["Verify your number", "Enter the sign-in code Telegram sent you.", "Verify code", "verify"],
   two: ["Two-step verification", "Enter your Telegram two-step verification password.", "Sign in", "verify"],
@@ -15,6 +16,7 @@ const screens = {
 export type SignInPhase = keyof typeof screens;
 
 const fields = {
+  resume: [["passphrase", "Vault passphrase", "password"]],
   login: [["id", "API ID", "text"], ["hash", "API hash", "password"]],
   code: [["code", "Sign-in code", "text"]],
   two: [["two", "Telegram password", "password"]],
